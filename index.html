@@ -7,7 +7,7 @@
 <link rel="icon" href="escudo_ud.jpg">
 <link rel="stylesheet" href="styles.css">
 <style>
-  /* Estilos específicos para la sección de la imagen de la universidad */
+
   .uniImageContainer {
       position: relative;
       width: 100%;
@@ -143,11 +143,11 @@
       if (file) {
           const reader = new FileReader();
           reader.onload = function(e) {
-              // Eliminar imagen anterior si existe
+
               const oldImg = uploadBox.querySelector('img');
               if (oldImg) oldImg.remove();
 
-              // Crear y agregar la nueva imagen
+
               const img = document.createElement('img');
               img.src = e.target.result;
               uploadBox.insertBefore(img, uploadBox.firstChild);
