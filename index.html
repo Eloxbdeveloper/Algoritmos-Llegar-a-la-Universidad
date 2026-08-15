@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Llegar a la U. Distrital</title>
+<link rel="icon" href="escudo_ud.jpg">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Estilos específicos para la sección de la imagen de la universidad */
+  .uniImageContainer {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 280px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+  }
+  .uniImageContainer:hover {
+      border-color: var(--accent, #3b82f6);
+      background: rgba(0, 0, 0, 0.5);
+  }
+  .uniImageContainer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+  }
+  .uniImageOverlay {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.75);
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+      transition: opacity 0.2s ease;
+  }
+  .uniImageContainer.has-image .uniImageOverlay {
+      opacity: 0;
+  }
+  .uniImageContainer.has-image:hover .uniImageOverlay {
+      opacity: 1;
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">&lt;/&gt;</div><div><small>INTRODUCCIÓN A ALGORITMOS</small><h1>Rutina<span>.js</span></h1></div></div>
+    <div class="status"><b></b><span id="status">READY</span><span id="realClock"></span></div>
+  </header>
+
+ <section id="startScreen" class="card start">
+    <div>
+      <span class="tag">Emanuel Orjuela Barbosa y Julian</span>
+      <h2>Rutina para llegar A la Universidad Distrital</h2>
+      <p>Introduccion a Algortimos - Tecnologia en sistematizacion de datos</p>
+      <button class="primary" id="start">▶ Iniciar algoritmo</button>
+    </div>
+    <div class="univ-image-container">
+      <img src="distrital.jpg" alt="Universidad Distrital" class="univ-img">
+    </div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="gameHead card">
+      <div><small>LIVE EXECUTION</small><h2>Ejecutando rutina.js</h2></div>
+      <span class="badge" id="badge">RUNNING</span>
+    </div>
+
+    <div class="layout">
+      <section class="panel codePanel">
+        <div class="panelHead"><span>● rutina.js</span><span id="line">Línea 1</span></div>
+        <div id="code" class="code"></div>
+        <div class="console">
+          <div class="panelHead"><span>CONSOLE</span><button id="clear">clear</button></div>
+          <div id="logs"></div>
+        </div>
+      </section>
+
+      <section class="panel simPanel">
+        <div class="panelHead"><span>● SIMULACIÓN</span><span id="step">1/10</span></div>
+
+        <div class="scene">
+          <div id="time" class="time">05:30 AM</div>
+          <div id="art" class="art">⏰</div>
+          <h3 id="title">Despertar</h3>
+          <p id="desc">La alarma está sonando.</p>
+          <span id="state" class="state">WAITING INPUT</span>
+        </div>
+
+        <div id="interaction" class="interaction"></div>
+
+        <div class="progress"><div id="bar"></div></div>
+        <div class="progressText"><span>PROGRESO</span><b id="percent">0%</b></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="finish" class="card finish hidden">
+    <div class="success">✓</div>
+    <small>ALGORITHM COMPLETE</small>
+    <h2>Universidad alcanzada.</h2>
+    <p id="finishText">El algoritmo terminó correctamente.</p>
+    <div class="stats">
+      <div><b id="fTime">07:05</b><small>hora llegada</small></div>
+      <div><b id="fDecisions">0</b><small>decisiones</small></div>
+      <div><b id="fActions">0</b><small>acciones</small></div>
+    </div>
+    <div id="finalLogs" class="finalLogs"></div>
+    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <button class="primary" id="restart">↻ Ejecutar nuevamente</button>
+      <a href="https://github.com/TU_USUARIO/TU_REPOSITORIO" target="_blank" class="primary" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; background: #111a25; border-color: var(--border); color: var(--text);">
+        📂 Código del proyecto (GitHub)
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- Script pequeño para manejar la carga de la imagen -->
+<script>
+  const uploadBox = document.getElementById('uniImageUploadBox');
+  const fileInput = document.getElementById('uniImageInput');
+
+  uploadBox.addEventListener('click', () => {
+      fileInput.click();
+  });
+
+  fileInput.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (file) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+              // Eliminar imagen anterior si existe
+              const oldImg = uploadBox.querySelector('img');
+              if (oldImg) oldImg.remove();
+
+              // Crear y agregar la nueva imagen
+              const img = document.createElement('img');
+              img.src = e.target.result;
+              uploadBox.insertBefore(img, uploadBox.firstChild);
+              uploadBox.classList.add('has-image');
+          }
+          reader.readAsDataURL(file);
+      }
+  });
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
